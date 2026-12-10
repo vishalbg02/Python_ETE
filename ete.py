@@ -36,7 +36,7 @@ NUMERIC = {
 COLUMNS = list(CATEGORICAL) + list(NUMERIC)
 FIELDS = ", ".join(COLUMNS)
 
-st.set_page_config(page_title="Student Performance", page_icon="🎓", layout="wide")
+st.set_page_config(page_title="Student Insights", page_icon="🎓", layout="wide")
 st.markdown(
     """
     <style>
@@ -202,7 +202,7 @@ def manage_student(df):
 
 setup()
 data = load()
-st.title("Student Performance")
+st.title("Student Insights")
 st.caption(f"{len(data):,} students · exam scores and the factors behind them")
 tabs = st.tabs(["Dashboard", "Records", "Add student", "Edit or delete"])
 with tabs[0]:
