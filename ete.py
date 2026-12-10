@@ -369,13 +369,11 @@ def render_data_cleaning():
     st.dataframe(raw.head(10), width="stretch", hide_index=True)
     st.markdown("**Dataset info**")
     st.dataframe(pd.DataFrame({"Data type": raw.dtypes.astype(str), "Non-null values": raw.notnull().sum()}), width="stretch")
+    st.caption(f"{len(raw):,} rows, {len(raw.columns)} columns, {raw.memory_usage().sum() / 1024:.1f} KB of memory")
     cleaned = fill_missing_values(raw.copy())
     st.markdown("**Missing values before and after cleaning**")
     missing = pd.DataFrame({"Before": raw.isnull().sum(), "After": cleaned.isnull().sum()})
-    if missing["Before"].sum() == 0:
-        st.success("The dataset has no missing values.")
-    else:
-        st.table(missing[missing["Before"] > 0])
+    st.dataframe(missing, width="stretch")
     st.markdown("**Exam score and study hours statistics**")
     scores = cleaned["Exam_Score"].to_numpy()
     hours = cleaned["Hours_Studied"].to_numpy()
