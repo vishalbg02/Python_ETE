@@ -1,1 +1,0 @@
-great now in the ete file merge all 3 and create the final one make it best and no comnnts etc and code evrthing should be like human made make it best claen adnn simpkle abnd proffesionall use cutom css of need etc and also try to do it best in less lines of code make it best 

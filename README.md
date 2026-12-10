@@ -1,6 +1,6 @@
 # Python ETE
 
-Small project on the Student Performance Factors dataset from Kaggle.
+Python ETE exam work. The Student Performance Factors dataset was provided for the exam.
 
 - `q1.py` cleans the data and adds a couple of new columns
 - `q2.py` dashboard with filters and charts (Streamlit)
