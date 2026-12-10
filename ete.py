@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import streamlit as st
-st.set_page_config(page_title="Student Insights", page_icon="🎓", layout="wide")
+st.set_page_config(page_title="Student Insights", layout="wide")
 st.markdown(
     """
     <style>
@@ -188,9 +188,9 @@ def render_dashboard():
     st.subheader("Overall Statistics")
     col1, col2, col3, col4 = st.columns(4)
     col1.metric("Students", f"{len(filtered):,}")
-    col2.metric("Average Exam Score", f"{filtered['Exam_Score'].mean():.2f}", f"{filtered['Exam_Score'].mean() - data['Exam_Score'].mean():+.2f} vs all")
-    col3.metric("Average Attendance", f"{filtered['Attendance'].mean():.2f}%", f"{filtered['Attendance'].mean() - data['Attendance'].mean():+.2f} vs all")
-    col4.metric("Average Study Hours", f"{filtered['Hours_Studied'].mean():.2f}", f"{filtered['Hours_Studied'].mean() - data['Hours_Studied'].mean():+.2f} vs all")
+    col2.metric("Average Exam Score", f"{filtered['Exam_Score'].mean():.2f}")
+    col3.metric("Average Attendance", f"{filtered['Attendance'].mean():.2f}%")
+    col4.metric("Average Study Hours", f"{filtered['Hours_Studied'].mean():.2f}")
     st.subheader("Visualizations")
     left, right = st.columns(2)
     with left:
@@ -399,7 +399,6 @@ def render_data_cleaning():
     right.download_button("Download CSV", final.to_csv(index=False).encode("utf-8"), NEW_CSV_PATH, "text/csv")
 initialize_database()
 st.title("Student Insights")
-st.caption("Student performance dashboard, record management and data cleaning in one place.")
 dashboard_tab, add_tab, view_tab, update_tab, delete_tab, search_tab, cleaning_tab = st.tabs(["Dashboard", "Add Student", "View Students", "Update Student", "Delete Student", "Search Student", "Data Cleaning"])
 with dashboard_tab:
     render_dashboard()
