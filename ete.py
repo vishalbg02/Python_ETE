@@ -1,5 +1,6 @@
 import sqlite3
 from contextlib import closing
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -76,6 +77,9 @@ def setup():
     run(f"CREATE TABLE IF NOT EXISTS students (student_id INTEGER PRIMARY KEY AUTOINCREMENT, {types})")
     with closing(sqlite3.connect(DB_PATH)) as con:
         if con.execute("SELECT COUNT(*) FROM students").fetchone()[0] == 0:
+            if not Path(CSV_PATH).exists():
+                st.error(f"Add {CSV_PATH} next to this file so the database can be created.")
+                st.stop()
             clean(pd.read_csv(CSV_PATH)[COLUMNS]).to_sql("students", con, if_exists="append", index=False)
 
 
